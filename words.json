@@ -1,0 +1,110 @@
+{
+  "Animals": {
+    "Lion": "Big cat that lives in groups",
+    "Elephant": "The largest land animal",
+    "Penguin": "A bird that can't fly and likes the cold",
+    "Giraffe": "Very tall with spots",
+    "Dolphin": "Smart sea mammal",
+    "Kangaroo": "Carries its young in a pouch",
+    "Owl": "A bird that is awake at night",
+    "Camel": "Lives in the desert and has humps",
+    "Octopus": "Eight arms, lives in the sea",
+    "Bee": "Small flying insect that makes something sweet"
+  },
+  "Food": {
+    "Pizza": "Round, baked, with toppings",
+    "Sushi": "Rolled, from Japan",
+    "Burger": "Eaten between two buns",
+    "Ice Cream": "Cold and sweet",
+    "Pasta": "Italian, comes in many shapes",
+    "Chocolate": "Sweet, made from cacao",
+    "Popcorn": "A snack people eat at the movies",
+    "Pancake": "Flat, often a breakfast food",
+    "Salad": "Mostly raw vegetables",
+    "Noodles": "Long strands, often in soup"
+  },
+  "Indian Food": {
+    "Biryani": "Layered rice dish",
+    "Samosa": "Fried triangle snack",
+    "Dosa": "Thin crispy South Indian crepe",
+    "Paneer": "A fresh cheese",
+    "Gulab Jamun": "Soft sweet in syrup",
+    "Pani Puri": "Street snack with tangy water",
+    "Chai": "Hot milky drink",
+    "Naan": "Oven-baked flatbread",
+    "Vada Pav": "Famous Mumbai street snack",
+    "Idli": "Steamed and white, eaten with sambar"
+  },
+  "Places": {
+    "Beach": "Sand and waves",
+    "Library": "A very quiet place",
+    "Airport": "People wait here to fly",
+    "Hospital": "People go here when they're sick",
+    "Zoo": "Lots of animals in one place",
+    "Cinema": "Dark room with a big screen",
+    "Supermarket": "Aisles and trolleys",
+    "School": "Bells, classes and homework",
+    "Museum": "Old and valuable things on display",
+    "Gym": "People sweat here on purpose"
+  },
+  "Countries": {
+    "Japan": "Island nation in Asia",
+    "Brazil": "Largest country in South America",
+    "Egypt": "Home of ancient pyramids",
+    "Australia": "A country that is also a continent",
+    "Italy": "Shaped like a boot",
+    "Canada": "Cold, big, and very polite",
+    "India": "Second most populous country",
+    "Switzerland": "Mountains, chocolate and watches",
+    "Mexico": "Home of tacos",
+    "Kenya": "East African country known for safaris"
+  },
+  "Jobs": {
+    "Doctor": "Helps people get better",
+    "Teacher": "Works in a classroom",
+    "Pilot": "Works high up in the sky",
+    "Chef": "Works in a kitchen",
+    "Farmer": "Works outdoors with crops",
+    "Firefighter": "Rushes toward danger",
+    "Dentist": "Looks at your teeth",
+    "Photographer": "Captures moments",
+    "Plumber": "Fixes things that leak",
+    "Judge": "Wears a robe and makes decisions"
+  },
+  "Sports": {
+    "Cricket": "Bat, ball and wickets",
+    "Football": "Played with feet, goals at each end",
+    "Tennis": "Racquets and a net",
+    "Swimming": "Done in a pool",
+    "Badminton": "Uses a shuttlecock",
+    "Basketball": "Ball goes through a hoop",
+    "Boxing": "Gloves and a ring",
+    "Golf": "Small ball, many holes",
+    "Cycling": "Two wheels and pedals",
+    "Chess": "Kings, queens and pawns"
+  },
+  "Household Items": {
+    "Fridge": "Keeps things cold",
+    "Toothbrush": "Used twice a day",
+    "Pillow": "Soft, used at night",
+    "Umbrella": "Used when the weather is bad",
+    "Mirror": "Shows your reflection",
+    "Scissors": "Two blades",
+    "Clock": "Tells you something all day",
+    "Broom": "Used for cleaning the floor",
+    "Kettle": "Boils water",
+    "Candle": "Wax and a flame"
+  },
+  "Transport": {
+    "Bicycle": "Human powered, two wheels",
+    "Train": "Runs on tracks",
+    "Helicopter": "Has spinning blades on top",
+    "Submarine": "Travels underwater",
+    "Auto Rickshaw": "Three wheels, common in Indian cities",
+    "Bus": "Carries many passengers on roads",
+    "Metro": "Underground or elevated city train",
+    "Ship": "Crosses the ocean",
+    "Scooter": "Small two-wheeler",
+    "Rocket": "Goes to space"
+  }
+}
