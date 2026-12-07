@@ -1,0 +1,20 @@
+{
+  "Everyday": [
+    "Name a fruit", "Name a colour", "Best pizza topping?", "Name a breakfast food", "A pet everyone wants",
+    "Name something in a bathroom", "Best day of the week?", "Name a vegetable", "Something you take to the beach",
+    "Name a sport", "A drink you have in the morning", "Name something that's cold", "Best season?",
+    "Name a dessert", "Something people lose all the time"
+  ],
+  "India": [
+    "Best street food?", "Name an Indian city", "Name a festival", "Best chai snack?", "Name a cricketer",
+    "Best mithai?", "Name a Bollywood actor", "Most famous Indian dish?", "Name a hill station", "Best breakfast in India?"
+  ],
+  "College": [
+    "Most common excuse for missing class", "Best hostel snack", "Name a subject everyone hates", "What do you do on a free period?",
+    "Best place to study", "Name a college fest event", "What do students spend the most money on?", "Best time to sleep in class"
+  ],
+  "Wild": [
+    "A superpower everyone wants", "An animal you could beat in a fight", "Worst smell", "Most useless invention",
+    "A word that sounds funny", "Best thing to shout in a quiet room", "Scariest animal", "Name something that's purple"
+  ]
+}

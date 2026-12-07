@@ -1,0 +1,110 @@
+{
+  "Animals": {
+    "Lion": "Sleeps most of the day",
+    "Elephant": "Lives in a herd",
+    "Penguin": "A strong swimmer",
+    "Giraffe": "Found on the savanna",
+    "Dolphin": "Known for being clever",
+    "Kangaroo": "Only eats plants",
+    "Owl": "A skilled hunter",
+    "Camel": "People ride it",
+    "Octopus": "Found in the sea",
+    "Bee": "Lives in a big colony"
+  },
+  "Food": {
+    "Pizza": "Ordered for parties",
+    "Sushi": "Sometimes eaten raw",
+    "Burger": "Fast food",
+    "Ice Cream": "A dessert",
+    "Pasta": "Boiled before eating",
+    "Chocolate": "A sweet treat",
+    "Popcorn": "A snack",
+    "Pancake": "Can be breakfast",
+    "Salad": "The healthy option",
+    "Noodles": "Eaten with chopsticks"
+  },
+  "Indian Food": {
+    "Biryani": "Served at weddings",
+    "Samosa": "A tea-time snack",
+    "Dosa": "Made from a batter",
+    "Paneer": "Goes into a curry",
+    "Gulab Jamun": "Made for festivals",
+    "Pani Puri": "Street food",
+    "Chai": "Sold at railway stations",
+    "Naan": "Eaten with curry",
+    "Vada Pav": "Has potato in it",
+    "Idli": "A South Indian breakfast"
+  },
+  "Places": {
+    "Beach": "Busy on holidays",
+    "Library": "Good for studying",
+    "Airport": "Has security checks",
+    "Hospital": "Open all night",
+    "Zoo": "Families go on weekends",
+    "Cinema": "You need a ticket",
+    "Supermarket": "You pay at a counter",
+    "School": "Runs on a timetable",
+    "Museum": "School trips go here",
+    "Gym": "Needs a membership"
+  },
+  "Countries": {
+    "Japan": "Drives on the left",
+    "Brazil": "Mad about football",
+    "Egypt": "Mostly desert",
+    "Australia": "Famous for its wildlife",
+    "Italy": "Famous for its food",
+    "Canada": "Very cold winters",
+    "India": "Loves cricket",
+    "Switzerland": "Snowy mountains",
+    "Mexico": "Spicy food",
+    "Kenya": "On the equator"
+  },
+  "Jobs": {
+    "Doctor": "Wears a uniform",
+    "Teacher": "Deals with kids",
+    "Pilot": "Works long shifts",
+    "Chef": "Uses sharp tools",
+    "Farmer": "Starts work very early",
+    "Firefighter": "Saves lives",
+    "Dentist": "Years of study",
+    "Photographer": "Often freelance",
+    "Plumber": "Called in emergencies",
+    "Judge": "Listens to people all day"
+  },
+  "Sports": {
+    "Cricket": "A match can take hours",
+    "Football": "Two teams",
+    "Tennis": "Can be one-on-one",
+    "Swimming": "Usually done solo",
+    "Badminton": "Played indoors",
+    "Basketball": "Played on a court",
+    "Boxing": "Injuries are common",
+    "Golf": "Played on grass",
+    "Cycling": "Great cardio",
+    "Chess": "All about strategy"
+  },
+  "Household Items": {
+    "Fridge": "Runs on electricity",
+    "Toothbrush": "Kept in the bathroom",
+    "Pillow": "Found in the bedroom",
+    "Umbrella": "Kept near the door",
+    "Mirror": "Fragile",
+    "Scissors": "Kept away from kids",
+    "Clock": "Hangs on a wall",
+    "Broom": "Stands in a corner",
+    "Kettle": "Found in the kitchen",
+    "Candle": "Used for decoration"
+  },
+  "Transport": {
+    "Bicycle": "Doesn't need fuel",
+    "Train": "Stops at stations",
+    "Helicopter": "Goes up in the air",
+    "Submarine": "Used by the navy",
+    "Auto Rickshaw": "Hailed from the roadside",
+    "Bus": "Has a fixed route",
+    "Metro": "Runs on a timetable",
+    "Ship": "Has a captain",
+    "Scooter": "Needs a helmet",
+    "Rocket": "Very expensive to build"
+  }
+}

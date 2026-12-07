@@ -1,0 +1,29 @@
+{
+  "Fun": [
+    ["Superpowers", "useless", "amazing"],
+    ["Things to find in your pocket", "worst", "best"],
+    ["Pets", "worst to own", "best to own"],
+    ["Ways to wake up", "worst", "best"],
+    ["Things to eat at 3am", "worst", "best"],
+    ["Jobs", "most boring", "most exciting"],
+    ["Excuses for being late", "least believable", "most believable"],
+    ["Movie villains", "least scary", "most scary"],
+    ["Pizza toppings", "worst", "best"],
+    ["Places to take a nap", "worst", "best"]
+  ],
+  "College": [
+    ["Excuses for missing an assignment", "worst", "best"],
+    ["Hostel roommates", "worst", "best"],
+    ["Canteen foods", "worst", "best"],
+    ["Ways to spend a free period", "most boring", "most fun"],
+    ["Things to say in a viva", "worst", "best"],
+    ["College fest events", "most boring", "most fun"]
+  ],
+  "India": [
+    ["Street foods", "least tasty", "most tasty"],
+    ["Festivals", "least fun", "most fun"],
+    ["Places to go on a holiday", "worst", "best"],
+    ["Bollywood movie plots", "most boring", "most dramatic"],
+    ["Things to do on a train journey", "most boring", "most fun"]
+  ]
+}

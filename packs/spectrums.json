@@ -1,0 +1,17 @@
+{
+  "Classic": [
+    ["Cold", "Hot"], ["Useless", "Useful"], ["Overrated", "Underrated"], ["Boring", "Exciting"], ["Cheap", "Expensive"],
+    ["Easy to spell", "Hard to spell"], ["Bad habit", "Good habit"], ["Weird", "Normal"], ["Rough", "Smooth"],
+    ["Quiet", "Loud"], ["Smells bad", "Smells good"], ["Unhealthy", "Healthy"], ["Mainstream", "Niche"],
+    ["Forgettable", "Unforgettable"], ["Sad song", "Happy song"], ["Villain", "Hero"], ["Hard to do", "Easy to do"]
+  ],
+  "Spicy takes": [
+    ["Bad movie", "Great movie"], ["Worst pizza topping", "Best pizza topping"], ["Lazy", "Hard-working"],
+    ["Bad gift", "Great gift"], ["Ugly", "Beautiful"], ["Ordinary superpower", "Amazing superpower"],
+    ["Bad first date idea", "Great first date idea"], ["Underpaid job", "Overpaid job"], ["Dumb idea", "Genius idea"]
+  ],
+  "India": [
+    ["Mild food", "Spicy food"], ["Boring city", "Exciting city"], ["Bad Bollywood movie", "Great Bollywood movie"],
+    ["Small festival", "Huge festival"], ["Cheap street food", "Fancy food"], ["Bad chai", "Perfect chai"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "Things": [
+    "a cat", "a bicycle", "a pizza", "a house", "a rocket", "a guitar", "an umbrella", "a snowman", "a tree", "a car",
+    "a fish", "a cup of chai", "a sun", "a phone", "a shoe", "a banana", "a dragon", "a castle", "a spider", "a robot",
+    "a giraffe", "a hot air balloon", "a lighthouse", "a cactus", "a pair of glasses"
+  ],
+  "Actions": [
+    "someone sleeping", "a dog chasing its tail", "someone running late", "a cat on a laptop", "someone slipping on a banana",
+    "a fish riding a bicycle", "a cow on the moon", "someone dancing", "a monkey eating a samosa", "a snail racing"
+  ],
+  "India": [
+    "a rickshaw", "a samosa", "a cricket bat", "the Taj Mahal", "a peacock", "a diya", "a kite", "a dosa", "a tabla", "a mango"
+  ]
+}

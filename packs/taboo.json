@@ -1,0 +1,50 @@
+{
+  "Everyday": {
+    "Toothbrush": ["teeth", "brush", "paste", "morning", "mouth"],
+    "Umbrella": ["rain", "wet", "open", "sun", "carry"],
+    "Alarm": ["wake", "clock", "morning", "ring", "snooze"],
+    "Mirror": ["reflection", "glass", "look", "face", "bathroom"],
+    "Pillow": ["sleep", "bed", "head", "soft", "cover"],
+    "Wallet": ["money", "cash", "card", "pocket", "purse"],
+    "Charger": ["phone", "battery", "plug", "cable", "power"],
+    "Keys": ["lock", "door", "open", "car", "chain"],
+    "Laundry": ["clothes", "wash", "machine", "dirty", "dry"],
+    "Fridge": ["cold", "food", "kitchen", "ice", "milk"]
+  },
+  "Food": {
+    "Pizza": ["cheese", "slice", "Italian", "dough", "delivery"],
+    "Chai": ["tea", "milk", "cup", "morning", "sugar"],
+    "Biryani": ["rice", "chicken", "spice", "Hyderabad", "pot"],
+    "Ice Cream": ["cold", "cone", "sweet", "scoop", "melt"],
+    "Popcorn": ["movie", "corn", "butter", "pop", "salt"],
+    "Dosa": ["South", "crispy", "chutney", "sambar", "batter"],
+    "Chocolate": ["sweet", "brown", "cocoa", "bar", "dairy"],
+    "Samosa": ["triangle", "fried", "potato", "snack", "chutney"],
+    "Coffee": ["caffeine", "cup", "beans", "morning", "espresso"],
+    "Maggi": ["noodles", "two", "minutes", "instant", "hostel"]
+  },
+  "College": {
+    "Exam": ["test", "paper", "marks", "study", "hall"],
+    "Professor": ["teacher", "class", "lecture", "college", "sir"],
+    "Hostel": ["room", "stay", "mess", "warden", "roommate"],
+    "Assignment": ["homework", "submit", "deadline", "write", "marks"],
+    "Canteen": ["food", "eat", "college", "tea", "lunch"],
+    "Attendance": ["present", "class", "proxy", "percent", "roll"],
+    "Placement": ["job", "company", "interview", "package", "offer"],
+    "Fest": ["festival", "college", "music", "event", "celebration"],
+    "Library": ["books", "read", "quiet", "borrow", "study"],
+    "Internship": ["job", "summer", "company", "work", "experience"]
+  },
+  "Places": {
+    "Airport": ["plane", "fly", "flight", "terminal", "travel"],
+    "Beach": ["sand", "sea", "water", "waves", "sun"],
+    "Hospital": ["doctor", "sick", "nurse", "patient", "medicine"],
+    "Cinema": ["movie", "film", "screen", "popcorn", "ticket"],
+    "Zoo": ["animals", "cage", "lion", "visit", "keeper"],
+    "Gym": ["exercise", "workout", "weights", "fitness", "muscle"],
+    "Mall": ["shopping", "shops", "buy", "store", "escalator"],
+    "Railway Station": ["train", "platform", "ticket", "track", "coach"],
+    "Museum": ["history", "art", "old", "exhibit", "display"],
+    "Temple": ["god", "pray", "worship", "religion", "bell"]
+  }
+}

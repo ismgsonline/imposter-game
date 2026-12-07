@@ -1,0 +1,10 @@
+{
+  "Food": ["Pizza", "Burger", "Sushi", "Pasta", "Salad", "Tacos", "Noodles", "Soup", "Sandwich", "Steak", "Curry", "Pancakes", "Waffles", "Ice Cream", "Popcorn", "Fries"],
+  "Indian Food": ["Biryani", "Dosa", "Idli", "Samosa", "Pani Puri", "Butter Chicken", "Paneer Tikka", "Chole Bhature", "Vada Pav", "Rajma Chawal", "Gulab Jamun", "Jalebi", "Dhokla", "Pav Bhaji", "Maggi", "Paratha"],
+  "Animals": ["Lion", "Elephant", "Penguin", "Giraffe", "Dolphin", "Kangaroo", "Owl", "Camel", "Octopus", "Bee", "Tiger", "Monkey", "Shark", "Peacock", "Crocodile", "Panda"],
+  "Places": ["Beach", "Hospital", "School", "Airport", "Library", "Gym", "Cinema", "Zoo", "Mall", "Temple", "Railway Station", "Hostel", "Museum", "Park", "Office", "Restaurant"],
+  "Movies and Shows": ["Superhero", "Horror", "Romance", "Cartoon", "Reality Show", "Documentary", "Sitcom", "Thriller", "Musical", "Anime", "Game Show", "Cooking Show", "Detective", "Sci-Fi", "Western", "Soap Opera"],
+  "Sports": ["Cricket", "Football", "Tennis", "Badminton", "Basketball", "Chess", "Kabaddi", "Swimming", "Boxing", "Golf", "Hockey", "Volleyball", "Table Tennis", "Cycling", "Wrestling", "Carrom"],
+  "Jobs": ["Doctor", "Teacher", "Chef", "Pilot", "Police Officer", "Farmer", "Engineer", "Artist", "Lawyer", "Dentist", "Firefighter", "Astronaut", "Plumber", "Barber", "Journalist", "Magician"],
+  "College Life": ["Exam", "Hostel", "Canteen", "Assignment", "Professor", "Attendance", "Fest", "Library", "Lab", "Placement", "Internship", "Roommate", "Deadline", "Viva", "Bunk", "Group Project"]
+}

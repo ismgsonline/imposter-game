@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: imposter-game
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    # editing a pack should not redeploy (and restart) the server: packs are read from GitHub
+    buildFilter:
+      ignoredPaths:
+        - packs/**

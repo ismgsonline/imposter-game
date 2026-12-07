@@ -1,0 +1,13 @@
+{
+  "Easy": [
+    "pizza time", "good morning", "banana split", "hello everyone", "chicken nuggets", "happy birthday", "ice cream",
+    "best friends forever", "watermelon", "see you later", "pineapple", "rock and roll"
+  ],
+  "Tricky": [
+    "peanut butter jelly", "supercalifragilistic", "the quick brown fox", "she sells seashells", "unbelievable",
+    "a cup of masala chai", "the elephant is dancing", "my phone is ringing", "spaghetti monster", "abracadabra"
+  ],
+  "India": [
+    "chai pe charcha", "chalo chalte hain", "kya baat hai", "bahut badhiya", "jaldi karo", "pani puri", "namaste ji", "arre yaar"
+  ]
+}

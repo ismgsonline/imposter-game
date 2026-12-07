@@ -1,0 +1,26 @@
+{
+  "Everyday": [
+    ["What's your favourite pizza topping?", "What's your favourite ice cream flavour?"],
+    ["What do you usually have for breakfast?", "What do you usually have for dinner?"],
+    ["Name a movie you've watched many times.", "Name a movie you walked out of."],
+    ["Name a place you'd love to visit.", "Name a place you'd never visit."],
+    ["What's your favourite season?", "What's your favourite month?"],
+    ["Name a hobby you already have.", "Name a hobby you want to try."]
+  ],
+  "Numbers": [
+    ["How many hours do you sleep on a normal night?", "How many hours do you spend on your phone in a day?"],
+    ["How many countries have you visited?", "How many cities have you lived in?"],
+    ["How many cups of chai or coffee do you have in a day?", "How many glasses of water do you drink in a day?"],
+    ["Rate your cooking skills out of 10.", "Rate your singing skills out of 10."],
+    ["How many people would you call at 3am in an emergency?", "How many people are in your phone contacts?"],
+    ["How many minutes do you take to get ready in the morning?", "How many minutes is your daily commute?"]
+  ],
+  "Hypotheticals": [
+    ["Name a superpower you'd want.", "Name a superpower you'd hate to have."],
+    ["What one thing would you take to a deserted island?", "What one thing would you take on a long flight?"],
+    ["Who would you invite to dinner, anyone alive or dead?", "Who would you want as a roommate?"],
+    ["What would you do with a million dollars?", "What would you do with a free week off?"],
+    ["Which animal would you want to be?", "Which animal would you be scared to meet?"],
+    ["Which time period would you visit?", "Which time period would you skip?"]
+  ]
+}
