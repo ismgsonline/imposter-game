@@ -1,7 +1,7 @@
 // Fibbage: a strange-but-true question with a blank. Everyone writes a believable fake answer,
 // then picks the real one from all the answers mixed together.
 // +2 for picking the truth, +1 for each person your fake fools.
-const { clean, norm, deck, shuffle, top, num } = require('./lib');
+const { clean, norm, deal, shuffle, top, num } = require('./lib');
 
 module.exports = {
   name: 'Fibbage',
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'rounds', label: 'Questions', type: 'one', choices: ['3 questions', '5 questions', '7 questions'] },
   ],
 
-  async start(ids, settings, packs) {
-    const qs = deck(await packs.load('fibbage'), settings.cats);
+  async start(ids, settings, packs, c = {}) {
+    const qs = deal(await packs.load('fibbage'), settings.cats, c.seen, num(settings.rounds, 5));
     const g = { players: ids, qs, rounds: Math.min(num(settings.rounds, 3), qs.length), round: 0, scores: {}, done: null };
     nextQuestion(g);
     return g;

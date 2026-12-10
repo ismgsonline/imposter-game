@@ -2,9 +2,9 @@
 //   headsup  The player whose turn it is guesses; everyone else sees the word and describes it.
 //            Any describer taps Got it or Pass. The guesser scores a point for each word.
 //   taboo    The player whose turn it is describes a word without saying its banned words;
-//            the others guess out loud. The describer taps who got it: both score a point.
-//            Anyone watching can tap "Taboo!" if a banned word is said: the describer loses a point.
-const { deck, top, num } = require('./lib');
+//            the others guess out loud. Only the describer sees the card. The describer taps who
+//            got it: both score a point.
+const { deck, saw, top, num } = require('./lib');
 
 module.exports = mode => ({
   name: mode === 'taboo' ? 'Taboo' : 'Heads Up',
@@ -18,13 +18,13 @@ module.exports = mode => ({
     { id: 'time', label: 'Time per turn', type: 'one', choices: ['45 seconds', '60 seconds', '90 seconds'] },
   ],
 
-  async start(ids, settings, packs) {
+  async start(ids, settings, packs, c = {}) {
     const data = await packs.load(mode === 'taboo' ? 'taboo' : 'words');
     // words.json is { category: { word: hint } }, taboo.json is { category: { word: [banned words] } }
-    const words = deck(Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Object.entries(v)])), settings.cats);
+    const words = deck(Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Object.entries(v)])), settings.cats, c.seen).reverse(); // drawn from the end
     return {
       players: ids, mode, order: ids, turn: 0, phase: 'ready', secs: num(settings.time, 60),
-      words, card: null, deadline: null, scores: {}, log: [], done: null,
+      words, card: null, seen: c.seen, deadline: null, scores: {}, log: [], done: null,
     };
   },
 
@@ -50,10 +50,6 @@ module.exports = mode => ({
       } else if (mode === 'taboo' && id === who && m.a === 'pass') {
         g.log.push({ word, ok: false });
         next(g);
-      } else if (mode === 'taboo' && id !== who && g.players.includes(id) && m.a === 'buzz') {
-        g.scores[who] = (g.scores[who] || 0) - 1;
-        g.log.push({ word, ok: false, buzz: id });
-        next(g);
       }
     } else if (m.a === 'skip' && isHost && g.phase === 'ready') {
       endTurn(g);
@@ -69,7 +65,8 @@ module.exports = mode => ({
 
   view(g, id) {
     const who = g.order[g.turn];
-    const seesCard = g.phase === 'turn' && g.card && (mode === 'taboo' || id !== who);
+    // Heads Up: everyone but the guesser sees the word. Taboo: only the describer does.
+    const seesCard = g.phase === 'turn' && g.card && (mode === 'taboo' ? id === who : id !== who);
     return {
       phase: g.phase, players: g.players, mine: g.players.includes(id), who, mode,
       left: g.deadline ? g.deadline - Date.now() : 0,
@@ -82,7 +79,7 @@ module.exports = mode => ({
 
 function next(g) {
   if (!g.words.length) return endTurn(g);
-  g.card = g.words.pop();
+  g.card = saw(g.seen, g.words.pop());
 }
 
 function endTurn(g) {

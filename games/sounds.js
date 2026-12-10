@@ -1,6 +1,6 @@
 // Sound Effects: everyone records the same prompt ("a dragon sneezing"), the clips play anonymously,
 // and everyone votes for the best one (not their own). A point for every vote your sound gets.
-const { deck, shuffle, top, num } = require('./lib');
+const { deal, shuffle, top, num } = require('./lib');
 const MAX_CLIP = 400000; // about 4 seconds of audio
 
 module.exports = {
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'rounds', label: 'Rounds', type: 'one', choices: ['3 rounds', '5 rounds'] },
   ],
 
-  async start(ids, settings, packs) {
-    const prompts = deck(await packs.load('sounds'), settings.cats);
+  async start(ids, settings, packs, c = {}) {
+    const prompts = deal(await packs.load('sounds'), settings.cats, c.seen, num(settings.rounds, 3));
     const g = { players: ids, prompts, rounds: Math.min(num(settings.rounds, 3), prompts.length), round: 0, scores: {}, done: null };
     nextRound(g);
     return g;

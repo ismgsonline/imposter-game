@@ -3,7 +3,7 @@
 //   One line  one stroke only: lifting your finger ends the drawing
 //   Blind     the canvas stays blank while you draw, you see it at the reveal
 // +1 for each drawing you guess right, +1 for each person who guesses yours.
-const { deck, shuffle, top, num } = require('./lib');
+const { deal, shuffle, top, num } = require('./lib');
 const DRAW_MS = 25000;
 const GRACE = 2500; // the server waits a little past the on-screen timer, for drawings still on their way
 
@@ -19,8 +19,8 @@ module.exports = {
     { id: 'rounds', label: 'Rounds', type: 'one', choices: ['1 round', '2 rounds', '3 rounds'] },
   ],
 
-  async start(ids, settings, packs) {
-    const g = { players: ids, mode: settings.mode || 'Normal', prompts: deck(await packs.load('doodle'), settings.cats),
+  async start(ids, settings, packs, c = {}) {
+    const g = { players: ids, mode: settings.mode || 'Normal', prompts: deal(await packs.load('doodle'), settings.cats, c.seen, ids.length * (num(settings.rounds, 1) + 1)),
                 rounds: num(settings.rounds, 1), round: 0, scores: {}, done: null };
     nextRound(g);
     return g;

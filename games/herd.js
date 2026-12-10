@@ -1,7 +1,7 @@
 // Herd Mentality: everyone answers the same question and tries to match the most people.
 // Matching answers are grouped (the host can merge near-matches); the biggest group scores a point each.
 // A tie for the biggest group scores nothing.
-const { clean, norm, deck, top, num } = require('./lib');
+const { clean, norm, deal, top, num } = require('./lib');
 
 module.exports = {
   name: 'Herd Mentality',
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'rounds', label: 'Questions', type: 'one', choices: ['5 questions', '8 questions', '10 questions'] },
   ],
 
-  async start(ids, settings, packs) {
-    const qs = deck(await packs.load('herd'), settings.cats);
+  async start(ids, settings, packs, c = {}) {
+    const qs = deal(await packs.load('herd'), settings.cats, c.seen, num(settings.rounds, 5));
     const g = { players: ids, qs, rounds: Math.min(num(settings.rounds, 5), qs.length), round: 0, scores: {}, done: null };
     nextQuestion(g);
     return g;

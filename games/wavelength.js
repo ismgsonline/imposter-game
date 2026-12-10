@@ -1,7 +1,7 @@
 // Wavelength (co-op): the psychic sees a hidden target on a scale between two opposites
 // (like Cold to Hot) and gives a clue. Everyone else moves one shared dial to where they think it is.
 // 4 points for a bullseye, 3 or 2 for close, 0 otherwise. Everyone is the psychic once.
-const { clean, deck, num } = require('./lib');
+const { clean, deal, num } = require('./lib');
 
 module.exports = {
   name: 'Wavelength',
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'laps', label: 'Rounds', type: 'one', choices: ['Everyone once', 'Everyone twice'] },
   ],
 
-  async start(ids, settings, packs) {
-    const scales = deck(await packs.load('spectrums'), settings.cats);
+  async start(ids, settings, packs, c = {}) {
+    const scales = deal(await packs.load('spectrums'), settings.cats, c.seen, ids.length * 2);
     const g = { players: ids, scales, total: ids.length * (settings.laps === 'Everyone twice' ? 2 : 1), round: 0, team: 0, done: null };
     nextRound(g);
     return g;

@@ -12,8 +12,19 @@ const chosen = (data, picked) => {
   return keys.length ? keys : Object.keys(data);
 };
 
-// everything in the chosen packs of a { pack: [items] } file, shuffled
-const deck = (data, picked) => shuffle(chosen(data, picked).flatMap(k => data[k]));
+// everything in the chosen packs of a { pack: [items] } file, shuffled.
+// seen is a Set the room keeps: things it hasn't shown yet come first. Once every one
+// of them has been shown, the pool starts over.
+const key = x => JSON.stringify(x);
+const deck = (data, picked, seen) => {
+  const all = shuffle(chosen(data, picked).flatMap(k => data[k]));
+  if (!seen) return all;
+  const fresh = all.filter(x => !seen.has(key(x)));
+  if (!fresh.length) { all.forEach(x => seen.delete(key(x))); return all; }
+  return [...fresh, ...all.filter(x => seen.has(key(x)))];
+};
+// remember that something was shown
+const saw = (seen, x) => { if (seen) seen.add(key(x)); return x; };
 
 // winners of a points game: everyone tied on the top score (nobody if all scored 0)
 const top = (scores, ids) => {
@@ -24,4 +35,11 @@ const top = (scores, ids) => {
 // a whole number from a setting like "5 rounds", or the fallback
 const num = (v, fallback) => parseInt(v, 10) || fallback;
 
-module.exports = { pick, shuffle, clean, norm, chosen, deck, top, num };
+// a deck for a game that will use its first n things
+const deal = (data, picked, seen, n) => {
+  const d = deck(data, picked, seen);
+  d.slice(0, n).forEach(x => saw(seen, x));
+  return d;
+};
+
+module.exports = { pick, shuffle, clean, norm, chosen, deck, deal, saw, top, num };

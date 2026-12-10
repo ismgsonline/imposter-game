@@ -1,7 +1,7 @@
 // Reverse Audio (co-op): the speaker records a phrase. The next player hears it backwards and copies
 // that sound as well as they can. Their copy is played backwards to everyone, who guess the original phrase.
 // Everyone is the speaker once.
-const { clean, deck, norm } = require('./lib');
+const { clean, deal, norm } = require('./lib');
 const MAX_CLIP = 400000; // about 4 seconds of audio
 
 module.exports = {
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'cats', label: 'Phrase packs', type: 'multi', choices: Object.keys(packs.get('reverse')), hint: 'Nothing picked means phrases from all of them.' },
   ],
 
-  async start(ids, settings, packs) {
-    const g = { players: ids, phrases: deck(await packs.load('reverse'), settings.cats), round: 0, done: null, hits: 0, tries: 0 };
+  async start(ids, settings, packs, c = {}) {
+    const g = { players: ids, phrases: deal(await packs.load('reverse'), settings.cats, c.seen, ids.length * 2), round: 0, done: null, hits: 0, tries: 0 };
     nextRound(g);
     return g;
   },

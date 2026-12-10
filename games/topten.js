@@ -1,7 +1,7 @@
 // Top Ten (co-op): everyone gets a secret number from 1 to 10 and answers a theme to match it
 // ("1 = worst superpower, 10 = best"). A captain, who changes every round, puts the answers in order.
 // The team scores a point for every answer in the right place.
-const { clean, deck, shuffle, num } = require('./lib');
+const { clean, deal, shuffle, num } = require('./lib');
 
 module.exports = {
   name: 'Top Ten',
@@ -14,8 +14,8 @@ module.exports = {
     { id: 'rounds', label: 'Rounds', type: 'one', choices: ['3 rounds', '5 rounds'] },
   ],
 
-  async start(ids, settings, packs) {
-    const themes = deck(await packs.load('topten'), settings.cats);
+  async start(ids, settings, packs, c = {}) {
+    const themes = deal(await packs.load('topten'), settings.cats, c.seen, num(settings.rounds, 3));
     const g = { players: ids, themes, rounds: Math.min(num(settings.rounds, 3), themes.length), round: 0, team: 0, max: 0, done: null };
     nextRound(g);
     return g;

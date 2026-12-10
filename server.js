@@ -54,6 +54,8 @@ const present = r => r.players.filter(p => p.ws || Date.now() - p.leftAt < GRACE
 const ctx = r => ({
   online: present(r).map(p => p.id),
   host: hostOf(r) && hostOf(r).id,
+  // questions, words and prompts this room has already had, so they don't come back too soon
+  seen: r.seen || (r.seen = new Set()),
   // audio clips are stored once here and fetched by id, so they aren't resent with every update
   putClip: data => { const id = Math.random().toString(36).slice(2, 10); r.clips[id] = data; return id; },
 });

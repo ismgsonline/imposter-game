@@ -10,6 +10,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const clean = (s, n) => String(s || '').trim().slice(0, n);
 const norm = t => t.toLowerCase().replace(/\s+/g, '');
+const { deck, saw } = require('./lib');
 const GAME = {
   word: { name: 'Imposter', pack: 'words', label: 'Categories' },
   question: { name: 'Odd Question', pack: 'questions', label: 'Question packs' },
@@ -31,22 +32,24 @@ module.exports = mode => ({
       hint: 'Nothing picked means a random one from all of them.' },
   ],
 
-  async start(ids, settings, packs) {
+  async start(ids, settings, packs, c = {}) {
     const q = mode === 'question';
-    const data = await packs.load(GAME[mode].pack);
-    let keys = (Array.isArray(settings.cats) ? settings.cats : []).filter(k => data[k]);
-    if (!keys.length) keys = Object.keys(data);
     const roll = Math.random();
     const kind = roll < SPECIAL ? 'none' : roll < 2 * SPECIAL ? 'all' : 'normal';
+    const data = await packs.load(GAME[mode].pack);
+    // every question pair / word as [category, ...], tagged so the room can skip ones it already had
+    const items = Object.fromEntries(Object.entries(data).map(([k, v]) =>
+      [k, Array.isArray(v) ? v.map(x => [k, ...[].concat(x)]) : Object.entries(v).map(x => [k, ...x])]));
+    const [category, ...secret] = saw(c.seen, deck(items, settings.cats, c.seen)[0]);
     const g = {
-      players: ids, mode, kind, category: pick(keys), lap: 1, strokes: [],
+      players: ids, mode, kind, category, lap: 1, strokes: [],
       imposters: kind === 'none' ? [] : kind === 'all' ? [...ids] : [pick(ids)],
       order: shuffle(ids), turn: 0, round: 1, clues: [], answers: {}, choices: {}, votes: {},
       runoff: null, accused: null, tally: null, correct: false, guess: null, stolen: false, done: null,
     };
     if (q) {
       const pairs = data[g.category];
-      const [crew, imp] = pick(pairs);
+      const [crew, imp] = secret;
       g.crewQ = crew;
       g.q = {};
       // everyone an imposter: each player gets a different question, none of them the crew's
@@ -54,11 +57,11 @@ module.exports = mode => ({
       ids.forEach((id, i) => (g.q[id] = kind === 'all' ? others[i % others.length] : g.imposters.includes(id) ? imp : crew));
       g.phase = 'answer';
     } else if (mode === 'chameleon') {
-      g.grid = shuffle(data[g.category]).slice(0, 16);
-      g.word = pick(g.grid);
+      g.word = secret[0];
+      g.grid = shuffle([g.word, ...shuffle(data[g.category].filter(w => w !== g.word)).slice(0, 15)]);
       g.phase = 'clues';
     } else {
-      [g.word, g.hint] = pick(Object.entries(data[g.category]));
+      [g.word, g.hint] = secret;
       g.phase = 'clues';
     }
     return g;
