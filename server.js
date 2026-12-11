@@ -159,6 +159,10 @@ async function handle(ws, m) {
   } else if (r.phase === 'lobby') {
     if (m.type === 'add' && GAMES[m.game] && r.queue.length < MAX_QUEUE) r.queue.push({ game: m.game });
     else if (m.type === 'remove' && r.queue[m.i]) r.queue.splice(m.i, 1);
+    else if (m.type === 'move' && r.queue[m.i] && r.queue[m.i + (m.dir === 'up' ? -1 : 1)]) {
+      const j = m.i + (m.dir === 'up' ? -1 : 1);
+      [r.queue[m.i], r.queue[j]] = [r.queue[j], r.queue[m.i]];
+    }
     else if (m.type === 'start' && r.queue.length) {
       Object.assign(r, { history: [], index: 0, phase: 'setup' });
       await busy(r, loadAllPacks);
