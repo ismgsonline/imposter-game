@@ -167,6 +167,9 @@ async function handle(ws, m) {
     const settings = m.settings && typeof m.settings === 'object' && JSON.stringify(m.settings).length < 2000 ? m.settings : {};
     if (m.type === 'go') await busy(r, async () => { await loadAllPacks(); await startGame(r, settings, ws); });
     else if (m.type === 'end') r.phase = 'final';
+    // skip this game: on to the next one in the queue, or the results if it was the last
+    else if (m.type === 'skipgame' && r.index + 1 < r.queue.length) { r.index++; await busy(r, loadAllPacks); }
+    else if (m.type === 'skipgame') r.phase = 'final';
   } else if (r.phase === 'between') {
     if (m.type === 'next' && r.index + 1 < r.queue.length) { r.index++; r.phase = 'setup'; await busy(r, loadAllPacks); }
     else if (m.type === 'next' || m.type === 'end') r.phase = 'final';
