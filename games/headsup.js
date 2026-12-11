@@ -51,7 +51,7 @@ module.exports = mode => ({
         g.log.push({ word, ok: false });
         next(g);
       }
-    } else if (m.a === 'skip' && isHost && g.phase === 'ready') {
+    } else if (m.a === 'skip' && isHost && (g.phase === 'ready' || g.phase === 'turn')) {
       endTurn(g);
     }
   },

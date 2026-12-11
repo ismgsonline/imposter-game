@@ -75,6 +75,12 @@ module.exports = mode => ({
       else if (g.phase === 'answer') g.players.forEach(p => (g.answers[p] ||= '—'));
       else if (g.phase === 'vote') tally(g);
       else if (g.phase === 'guess') finish(g);
+      else if (g.phase === 'discuss') { g.phase = 'vote'; g.votes = {}; g.choices = {}; }
+      else if (g.phase === 'decide') {
+        // go with the choices made so far: voting needs more votes than another round, a tie means another round
+        const made = Object.values(g.choices), v = made.filter(x => x === 'vote').length;
+        decide(g, v > made.length - v);
+      }
       return;
     }
     if (!g.players.includes(id)) return; // joined midway: watching this one
@@ -114,11 +120,11 @@ module.exports = mode => ({
     while (g.phase === 'clues' && !c.online.includes(g.order[g.turn])) nextTurn(g); // skip people who left
     if (g.phase === 'answer' && all(g.answers)) { g.phase = 'discuss'; g.choices = {}; }
     if (g.phase === 'discuss' && all(g.choices)) { g.phase = 'vote'; g.votes = {}; g.choices = {}; }
-    if (g.phase === 'decide' && all(g.choices)) {
-      const v = on.filter(id => g.choices[id] === 'vote').length;
-      if (v > on.length - v) { g.phase = 'vote'; g.votes = {}; }
-      else { g.phase = 'clues'; g.round++; g.turn = 0; }
-      g.choices = {};
+    if (g.phase === 'decide') {
+      // settled as soon as the rest can't change it: voting needs a majority, and a tie means another round
+      const v = on.filter(id => g.choices[id] === 'vote').length, n = on.filter(id => g.choices[id] === 'next').length;
+      if (v * 2 > on.length) decide(g, true);
+      else if (n * 2 >= on.length) decide(g, false);
     }
     if (g.phase === 'vote' && all(g.votes)) tally(g);
   },
@@ -157,6 +163,13 @@ module.exports = mode => ({
 function targets(g, id, c) {
   const list = [...g.players.filter(p => p !== id && c.online.includes(p)), 'nobody', 'everyone'];
   return g.runoff ? list.filter(t => g.runoff.includes(t)) : list;
+}
+
+// after a round of clues: on to the vote, or round again
+function decide(g, vote) {
+  if (vote) { g.phase = 'vote'; g.votes = {}; }
+  else { g.phase = 'clues'; g.round++; g.turn = 0; }
+  g.choices = {};
 }
 
 function nextTurn(g) {
